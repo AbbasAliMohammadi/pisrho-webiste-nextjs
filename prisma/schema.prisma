@@ -1,0 +1,244 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String?
+  email          String  @unique
+  password       String
+  emailVerified  DateTime?
+  accounts       Account[]
+  sessions       Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id])
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+
+model ProductCategory {
+  id             BigInt               @id @default(autoincrement())
+  name           String               @unique
+  image          String
+  createdDate    DateTime             @default(now())
+  subCategories  ProductSubCategory[]
+
+  @@map("product_category")
+}
+
+model ProductSubCategory {
+  id           BigInt      @id @default(autoincrement())
+  name         String
+  image        String
+  description  String?     @db.Text
+  createdDate  DateTime    @default(now())
+  updatedDate  DateTime    @updatedAt
+  categoryId   BigInt
+  category     ProductCategory @relation(fields: [categoryId], references: [id])
+  products     Product[]
+
+  @@map("product_sub_category")
+}
+
+model Product {
+  id           BigInt         @id @default(autoincrement())
+  name         String
+  photo        String
+  model        String
+  description  String?        
+  isPublished  Boolean
+  createdDate  DateTime       @default(now())
+  updatedDate  DateTime       @updatedAt
+  subCategoryId BigInt
+  productElements ProductElement[]
+  document Document[]
+  subCategory  ProductSubCategory @relation(fields: [subCategoryId], references: [id])
+
+  @@map("product")
+}
+
+model ProductElement {
+  id              BigInt             @id @default(autoincrement())
+  title           String
+  productId       BigInt
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productFeatures ProductFeatures[]
+
+  @@map("product_element")
+}
+
+model ProductFeatures {
+  id               BigInt         @id @default(autoincrement())
+  featureName      String
+  value            String
+  productElementId BigInt
+  productElement   ProductElement @relation(fields: [productElementId], references: [id], onDelete: Cascade)
+
+  @@map("product_features")
+}
+
+model PublicationCategory {
+  id          BigInt    @id @default(autoincrement())
+  name        String    @unique
+  createdDate DateTime? @default(now()) @db.Date
+  publication Publication[]
+
+  @@map("publication_category")
+}
+model Publication {
+  id                  BigInt               @id @default(autoincrement())
+  title               String               @db.Text
+  description         String?              @db.Text
+  photo               String?
+  views               BigInt?
+  createdDate         DateTime?            @default(now()) @db.Date
+  publicationCategoryId BigInt
+  publicationCategory PublicationCategory   @relation(fields: [publicationCategoryId], references: [id])
+  publicationTitles    PublicationTitle[]
+  publicationComments  PublicationComment[]
+
+  @@map("publication")
+}
+model PublicationTitle {
+  id           BigInt     @id @default(autoincrement())
+  title        String     @db.Text
+  description  String?    @db.Text
+  photo        String?
+  createdDate  DateTime?  @default(now()) @db.Date
+  publicationId BigInt
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+ 
+  @@map("publication_title")
+}
+model PublicationComment {
+  id           BigInt     @id @default(autoincrement())
+  name         String      
+  comment      String     @db.Text
+  createdDate  DateTime?  @default(now()) @db.Date
+  publicationId BigInt
+  publication   Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  
+  @@map("publication_comment")
+}
+
+model AboutUs {
+  id          BigInt    @id @default(autoincrement())
+  title       String    @db.Text
+  description String    @db.Text
+  file        String? 
+  isPublished Boolean	
+  createdDate DateTime? @default(now()) @db.Date
+
+  @@map("about_us")
+}
+
+model Address {
+  id        BigInt        @id @default(autoincrement())
+  email     String
+  phone     String
+  address   String        @db.Text
+  latitude  Float? 
+  longitude Float?
+
+  branchId  BigInt
+  branch    CompanyBranch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@map("address")
+}
+
+model AfterSalesService {
+  id          BigInt    @id @default(autoincrement())
+  title       String    @db.Text
+  description String    @db.Text
+  photo       String? 
+  isPublished Boolean
+  createdDate DateTime  @default(now()) @db.Date
+
+  @@map("after_sales_service")
+}
+
+model CompanyBranch {
+  id     BigInt  @id @default(autoincrement())
+  name   String  @unique
+
+  // Relationships
+  addresses Address[]
+
+  @@map("company_branch")
+}
+
+model Document {
+  id           BigInt   @id @default(autoincrement())
+  title        String   @db.Text
+  file         String
+  isPublished  Boolean?
+  createdDate  DateTime @default(now())
+  productId    BigInt
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("document")
+}
+
+model Message {
+  id           BigInt      @id @default(autoincrement())
+  name         String?
+  lastName     String?
+  email        String?
+  phone        String?
+  message      String?     @db.Text
+  receivedDate DateTime    @default(now())
+
+  @@map("message")
+}
+
+model ProjectAndCustomer{
+  id           BigInt      @id @default(autoincrement())
+  title        String
+  description  String      @db.Text
+  photo        String
+  createdDate  DateTime @default(now())
+}

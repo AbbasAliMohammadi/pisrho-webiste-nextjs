@@ -1,0 +1,68 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  background-color: #fff;
+  /* border-radius: 10px;
+  box-shadow:  0 4px 20px #1c2e5b; */
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* For small screens (Mobile) */
+@media (max-width: 768px) {
+  .product-details {
+    text-align: center; /* Center-align text for small screens */
+  }
+
+  .product-image {
+    width: 100%;
+    max-width: 100%; /* Ensure image takes full available width */
+    max-height: 300px; /* Limit height on small screens */
+  }
+
+  .after-sales-container {
+    flex-direction: column; /* Stack vertically on mobile */
+  }
+}
+.carousel {
+  background-color: white;
+  height: 330px;
+  padding-bottom: 5px;
+  box-shadow: 0 0 4px #1c2e5b;
+  border-radius: 8px;
+  min-width: 300px;
+  margin: 7px;
+}
+
+@media (max-width: 769px) {
+  .carousel {
+    min-width: 100%;
+  }
+}
+
+/* For larger screens (Tablet and up) */
+@media (min-width: 769px) {
+  .product-image {
+    width: 100%;
+    max-width: 550px; /* Ensure image doesn't get too wide */
+    max-height: 450px;
+  }
+
+  .after-sales-container {
+    flex-direction: row; /* Keep elements side by side on larger screens */
+  }
+}

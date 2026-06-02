@@ -1,0 +1,39 @@
+.card-container {
+  margin: 20px;
+  padding: 0;
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  flex-wrap: wrap; /* Allow cards to wrap */
+}
+
+.card {
+  background-color: #1c2e5b; /* Card background */
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px #1c2e5b;
+  width: 25%; /* Adjust width for responsiveness */
+  height: 200px; /* Set a static height */
+  overflow: hidden; /* Hide overflow content */
+  display: flex; /* Use Flexbox for centering */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+  margin: 5px;
+}
+
+.card:hover {
+  transform: rotateY(-10deg) rotateX(10deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Media query for smaller screens */
+@media (max-width: 768px) {
+  .card {
+    width: 90%; /* Full width on smaller screens */
+  }
+}

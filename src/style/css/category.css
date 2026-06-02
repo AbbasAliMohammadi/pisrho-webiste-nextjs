@@ -1,0 +1,45 @@
+.card-container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px #1c2e5b;
+    transition:
+      transform 0.2s,
+      background-color 0.3s;
+    overflow: hidden;
+  }
+  
+  .card:hover {
+    transform: translateY(-5deg);
+    background-color: #1c2e5b; /* Change to your preferred hover color */
+  }
+  
+  .card-link {
+    text-decoration: none;
+    color: #333; /* Default text color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 20px;
+    transition: color 0.3s;
+  }
+  
+  .card:hover .card-link {
+    color: #fff; /* Change text color on hover */
+  }
+  
+  .card-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+  }
+  
