@@ -147,7 +147,7 @@ export default async function Page({
                 {mostViewedPosts.map((p: any) => (
                     <Link
                     key={p.id}
-                    href={`/publication/${p.id}`}
+                    href={`/publicationDetails/${p.id}`}
                     className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded transition"
                     >
                     <div className="relative w-16 h-16 rounded ">
@@ -174,7 +174,7 @@ export default async function Page({
                 {latestPosts.map((p: any) => (
                     <Link
                     key={p.id}
-                    href={`/publication/${p.id}`}
+                    href={`/publicationDetails/${p.id}`}
                     className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded transition"
                     >
                     <div className="relative w-16 h-16 rounded overflow-hidden flex-shrink-0">

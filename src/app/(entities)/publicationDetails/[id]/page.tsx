@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import CommentForm from '@/components/entities/publication/commentForm';
+import PublicationViewCounter from '@/components/entities/publication/PublicationViewCounter';
 
 interface Params {
   params: { id: string };
@@ -12,8 +13,7 @@ interface Params {
 const COMMENTS_PER_PAGE = 3;
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-    const resolvedParams = await params;
-    const id = BigInt(resolvedParams.id);
+  const id = BigInt(params.id);
   const publication = await prisma.publication.findUnique({
     where: { id },
     select: {
@@ -41,11 +41,9 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-export default async function PublicationPage({ params, searchParams }: Params) {
-  const resolvedSearchParams = await searchParams;
-  const resolvedParams = await params;
-  const id = BigInt(resolvedParams.id);
-  const currentPage = parseInt(resolvedSearchParams?.page || '1', 10);
+export default async function PublicationPage({ params, searchParams }: Readonly<Params>) {
+  const id = BigInt(params.id);
+  const currentPage = Number.parseInt(searchParams?.page || '1', 10);
   const skip = (currentPage - 1) * COMMENTS_PER_PAGE;
 
   const publication = await prisma.publication.findUnique({
@@ -69,6 +67,7 @@ export default async function PublicationPage({ params, searchParams }: Params) 
 
   return (
     <main className="container mx-auto p-8" dir="rtl">
+      <PublicationViewCounter publicationId={publication.id.toString()} />
       <section className="flex flex-col lg:flex-col gap-4">
             <h1 className="text-3xl font-bold text-gray-800 ">{publication.title}</h1>
             {publication.description && (

@@ -7,6 +7,7 @@ import 'primereact/resources/primereact.min.css';
 import 'primereact/resources/themes/lara-light-indigo/theme.css';
 import ScrollToTop from "@/components/ScrollToTop";
 import { SessionProvider } from "next-auth/react";
+import RouteBreadcrumb from '@/components/Common/RouteBreadcrumb';
 const font = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"], });
 
 export default function RootLayout({
@@ -24,6 +25,7 @@ export default function RootLayout({
           defaultTheme="light"
         >
           <Header />
+          <RouteBreadcrumb />
           {children}
           <Footer />
           <ScrollToTop />

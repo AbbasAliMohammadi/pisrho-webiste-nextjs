@@ -10,6 +10,7 @@ const ProductSubCategory = async () => {
         take: 9
     });
     const transformedData = subCat.map(item => ({
+        id: item.id,
         name: item.name,
         description: item.description || 'Product Category',
         image: `/images/productSubCategory/${item.image}`,

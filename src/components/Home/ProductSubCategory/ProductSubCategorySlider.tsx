@@ -2,8 +2,10 @@
 import Slider from "react-slick";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface Item {
+    id: bigint;
     name: string;
     image: string;
     description: string;
@@ -48,6 +50,7 @@ const ProductSubCategorySlider = ({ data }: { data: Item[] }) => {
                 <Slider {...settings}>
                     {data.map((items, i) => (
                         <div key={i}>
+                            <Link href={`/productSubCategory/${items.id}`} >
                             <div className='m-3 py-14 md:my-1 text-center'>
                                 <div className="relative">
                                     <Image 
@@ -65,6 +68,7 @@ const ProductSubCategorySlider = ({ data }: { data: Item[] }) => {
                                     </h4>
                                 </div>
                             </div>
+                            </Link>
                         </div>
                     ))}
                 </Slider>

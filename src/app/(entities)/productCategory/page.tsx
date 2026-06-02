@@ -8,12 +8,10 @@ export const metadata: Metadata = {
 
 import '@/style/css/category.css';
 import prisma from "@/lib/prisma";
-import Head from "next/head";
 export default async function ProductCategory() {
 
   const category = await prisma.productCategory.findMany();
   return (
-    <>
     <main className="container">
     <section id="productCategory">
     <div className='container mx-auto lg:max-w-screen-xl md:max-w-screen-md px-4'>
@@ -53,6 +51,5 @@ export default async function ProductCategory() {
       </div>
     </section>
     </main>
-    </>
   );
 }
